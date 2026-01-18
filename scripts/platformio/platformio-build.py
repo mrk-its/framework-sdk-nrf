@@ -325,6 +325,11 @@ def dontGenerateProgram(target, source, env):
         files.extend(env.get("PIOBUILDLIBS_FINAL"))
     files.sort()
     get_cmake_code_model(files)
+
+    if 'cmake-only' in env['PROGRAM_ARGS']:
+        env.Exit(0)
+        return
+
     build_cmd = [
         "ninja",
         "-C",
